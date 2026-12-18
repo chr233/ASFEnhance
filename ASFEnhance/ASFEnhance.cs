@@ -159,7 +159,7 @@ internal sealed class ASFEnhance : IASF, IBotCommand, IBotFriendRequest, IBotMod
     /// 插件加载事件
     /// </summary>
     /// <returns></returns>
-    public Task OnLoaded( CancellationToken cancelToken = default)
+    public Task OnLoaded(CancellationToken cancelToken = default)
     {
         return Task.CompletedTask;
     }
@@ -443,7 +443,7 @@ internal sealed class ASFEnhance : IASF, IBotCommand, IBotFriendRequest, IBotMod
 
                 "REPLAY" or
                 "RP" when access >= EBotUserAccess.Operator =>
-                    Profile.Command.ResponseGetReplay(bot, "2025"),
+                    Profile.Command.ResponseGetReplay(bot, "2026"),
 
                 "TRADELINK" or
                 "TL" when access >= EBotUserAccess.Operator =>
@@ -1008,7 +1008,7 @@ internal sealed class ASFEnhance : IASF, IBotCommand, IBotFriendRequest, IBotMod
                     Profile.Command.ResponseGetReplay(Utilities.GetArgsAsText(message, 2), args[1]),
                 "REPLAY" or
                 "RP" when access >= EBotUserAccess.Operator =>
-                    Profile.Command.ResponseGetReplay(args[1], "2025"),
+                    Profile.Command.ResponseGetReplay(args[1], "2026"),
 
                 "REPLAYPRIVACY" or
                 "RPP" when argLength > 3 && access >= EBotUserAccess.Operator =>
@@ -1468,7 +1468,7 @@ internal sealed class ASFEnhance : IASF, IBotCommand, IBotFriendRequest, IBotMod
     /// <param name="steamId"></param>
     /// <returns></returns>
     /// <exception cref="NotImplementedException"></exception>
-    public Task<bool> OnBotFriendRequest(Bot bot, ulong steamId , CancellationToken cancelToken = default)
+    public Task<bool> OnBotFriendRequest(Bot bot, ulong steamId, CancellationToken cancelToken = default)
     {
         if (Bot.BotsReadOnly != null)
         {

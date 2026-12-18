@@ -450,17 +450,20 @@ internal static class Command
         {
             List<int> defaultGames =
             [
-                1030300,
-                555160,
+                3240220,
+                4115450,
+                2482940,
                 553850,
-                1145350,
-                2001120,
-                2947440,
-                3167020,
-                1030300,
-                1903340,
-                3180070,
-                2968420
+                1962700,
+                3280350,
+                4704690,
+                4348910,
+                3124540,
+                2129530,
+                4115450,
+                2288340,
+                3259780,
+                1478500
             ];
             while (intGamsIDs.Count < categories)
             {
@@ -468,22 +471,15 @@ internal static class Command
             }
         }
 
-        var token = bot.AccessToken;
-        if (string.IsNullOrEmpty(token))
-        {
-            bot.ArchiLogger.LogNullError(nameof(token));
-            return bot.FormatBotResponse(Langs.NetworkError);
-        }
-
         var semaphore = new SemaphoreSlim(1);
 
-        int categoryBegin = 130;
+        int categoryBegin = 150;
 
         List<Task> tasks = [];
 
         for (var i = 0; i < categories; i++)
         {
-            tasks.Add(WebRequest.MakeWinterSteamAwardVote(bot, intGamsIDs[i], categoryBegin++, token, semaphore, 4147080));
+            tasks.Add(WebRequest.MakeWinterSteamAwardVote(bot, intGamsIDs[i], categoryBegin++, semaphore, 5350740));
         }
 
         await Utilities.InParallel(tasks).ConfigureAwait(false);

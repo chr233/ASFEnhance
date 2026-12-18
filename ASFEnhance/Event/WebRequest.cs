@@ -4,6 +4,7 @@ using ArchiSteamFarm.Helpers.Json;
 using ArchiSteamFarm.Steam;
 using ASFEnhance.Data;
 using ASFEnhance.Data.Common;
+using ASFEnhance.Data.Event;
 using ASFEnhance.Data.ILoyaltyRewardsService;
 using System.Text;
 
@@ -148,26 +149,32 @@ internal static class WebRequest
     /// <param name="bot"></param>
     /// <param name="appId"></param>
     /// <param name="voteId"></param>
-    /// <param name="token"></param>
-    /// 3
     /// <param name="semaphore"></param>
     /// <param name="saleId"></param>
     /// <returns></returns>
-    internal static async Task MakeWinterSteamAwardVote(Bot bot, int appId, int voteId, string token,
-        SemaphoreSlim semaphore, uint saleId)
+    internal static async Task MakeWinterSteamAwardVote(Bot bot, int appId, int voteId, SemaphoreSlim semaphore, uint saleId)
     {
         try
         {
             await semaphore.WaitAsync().ConfigureAwait(false);
+
+            var payload = new SetVotePayload
+            {
+                VoteId = voteId,
+                AppId = appId,
+                SaleAppId = saleId,
+            };
+
             var data = new Dictionary<string, string>(1, StringComparer.Ordinal)
             {
-                { "voteid", voteId.ToString() },
-                { "appid", appId.ToString() },
-                { "sale_appid", saleId.ToString() },
+                { "input_protobuf_encoded",ProtoBufEncode(payload) },
             };
-            var request = new Uri(SteamApiURL, $"/IStoreSalesService/SetVote/v1?access_token={token}");
 
-            await bot.ArchiWebHandler.UrlPost(request, data, SteamStoreURL).ConfigureAwait(false);
+            var request = new Uri(SteamStoreURL, "/um/StoreSales/SetVote/");
+            var year = DateTime.Now.Year;
+            var referer = new Uri(SteamStoreURL, $"/steamawards/{year}");
+
+            await bot.ArchiWebHandler.UrlPost(request, data, referer).ConfigureAwait(false);
         }
         finally
         {

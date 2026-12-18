@@ -12,7 +12,6 @@ using System.Collections.ObjectModel;
 using System.Net;
 using System.Reflection;
 using System.Text;
-using static ArchiSteamFarm.Steam.Integration.ArchiWebHandler;
 
 namespace ASFEnhance;
 
@@ -236,6 +235,7 @@ public static class Utils
     /// <summary>
     /// SteamAPI链接
     /// </summary>
+    [Obsolete("迁移旧的API")]
     internal static Uri SteamApiURL => new("https://api.steampowered.com");
 
     /// <summary>
